@@ -98,6 +98,10 @@ body.selecionando #buscaBar{display:none}
 .tfSeg button{border:0;background:none;border-radius:9px;padding:5px 0;font-size:11px;color:var(--mut);font-weight:600;line-height:1.2}
 .tfSeg button b{display:block;font-size:14px;font-weight:800;color:var(--ink)}.tfSeg button.on{background:var(--pri);color:#fff}.tfSeg button.on b{color:#fff}
 .lmci{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.lnum{font-size:11.5px;font-weight:700;color:var(--mut);text-align:center;background:#EEF2F7;border-radius:8px;padding:3px 0;font-variant-numeric:tabular-nums}
+.lgrupo{font-size:12px;color:var(--mut);font-weight:600;margin:10px 4px 6px}
+.tfOrd{display:flex;align-items:center;gap:5px;margin-top:8px}.tfOrd span{font-size:11.5px;color:var(--mut);font-weight:600;margin:0 4px 0 2px}
+.tfOrd button{flex:1;font-size:12px;padding:5px 0;border-radius:9px;border:1.5px solid var(--line);background:#fff;color:var(--mut);font-weight:600}.tfOrd button.on{background:var(--pri);border-color:var(--pri);color:#fff}
 .pinMsg{min-height:20px;margin:14px 0 0;color:#FCA5A5;font-size:14px;font-weight:600}
 .pinEsq{margin-top:22px;background:none;border:0;color:#94A3B8;font-size:13.5px;text-decoration:underline}
 .fileHid{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
@@ -125,7 +129,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}.tb th,.tb td{text-a
 .dots{display:flex;justify-content:center;gap:18px;margin:14px 0 26px;min-height:16px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.7);display:block}.dots i.f{background:var(--acc);border-color:var(--acc)}
 .teclado{display:grid;grid-template-columns:repeat(3,72px);gap:18px 26px;justify-content:center;margin:0 auto}.teclado button{width:72px;height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.10);color:#fff;font-size:28px;font-weight:600;-webkit-tap-highlight-color:transparent}.teclado button:active{background:var(--acc);color:var(--pri)}.teclado button[data-d=x]{background:none;font-size:24px}
 .lrow{background:#fff;border-radius:16px;padding:12px 14px;margin-top:8px;cursor:pointer;box-shadow:var(--sh)}
-.lhead{display:grid;grid-template-columns:minmax(0,1fr) 92px 44px;align-items:center;gap:8px}.lnome{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:14.5px}
+.lhead{display:grid;grid-template-columns:30px minmax(0,1fr) 88px 42px;align-items:center;gap:8px}.lnome{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:14.5px}
 .lprod{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}.lst{display:flex;justify-content:center}
 .ic{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center}.ic.ok{background:#e7f5ee}.ic.no{background:#fbe9e7}
 .ldata{font-size:12.5px;font-weight:700;color:#334155}.lpend{width:10px;height:10px;border-radius:50%;background:#e9a94f}.lret{font-size:11px;font-weight:700;background:var(--acc);color:var(--pri);border-radius:8px;padding:2px 6px}
@@ -358,6 +362,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}.tb th,.tb td{text-a
         <div class="tfSep"></div>
         <div id="tfExtra"></div>
         <div class="tfSeg" id="tfSit"></div>
+        <div class="tfOrd" id="tfOrdem"><span>Ordem</span><button data-o="az">A–Z</button><button data-o="envio">Data de envio</button></div>
       </div>
       <select id="fltStatus" class="hidden"><option value=""></option><option value="ofertados"></option><option value="responderam"></option><option value="pendente"></option><option value="enviado"></option><option value="fechou"></option><option value="recusou"></option></select>
       <div id="buscaBar">
@@ -563,6 +568,7 @@ const MODELOS_PADRAO = [
   {id:'m11', titulo:'Previdência · Fim de ano (já faz aportes)', texto:'{saudacao}, {primeiro_nome}! Aqui é {funcionario}, da Plataforma de Soluções do Banco do Brasil.\n\nVi que você já tem o bom hábito de fazer *aportes extras* na sua *previdência*. Parabéns pela disciplina! 👏\n\nO fim do ano é um ótimo momento para mais um reforço. Se o seu plano for *PGBL* e você faz a declaração *completa* do IR, os aportes até *31/12* podem ajudar a reduzir o imposto deste ano (até 12% da renda bruta tributável).\n\nQuer que eu já prepare o seu próximo aporte? É só responder com o *valor*. Eu deixo tudo encaminhado e você só confirma pelo *App BB*, com mais segurança. 😉\n\nQualquer dúvida, é só responder esta mensagem. Por segurança, nunca pedimos senhas ou códigos por mensagem.'},
   {id:'m12', titulo:'Previdência · Ao longo do ano (já faz aportes)', texto:'{saudacao}, {primeiro_nome}! Aqui é {funcionario}, da Plataforma de Soluções do Banco do Brasil.\n\nVi que você já tem o bom hábito de fazer *aportes extras* na sua *previdência*. Parabéns pela disciplina! 👏\n\nQue tal manter o ritmo com mais um reforço? Não precisa ser um valor alto: aportes regulares, mesmo pequenos, dão mais tempo para o seu dinheiro trabalhar a favor do seu futuro. 📈\n\nQuer que eu já prepare o seu próximo aporte? É só responder com o *valor*. Eu deixo tudo encaminhado e você só confirma pelo *App BB*, com mais segurança. 😉\n\nQualquer dúvida, é só responder esta mensagem. Por segurança, nunca pedimos senhas ou códigos por mensagem.'},
   {id:'m7', titulo:'Lembrete Rende Fácil', texto:'{saudacao}, {primeiro_nome}! Passando para lembrar: para ativar o *BB Rende Fácil*, basta confirmar pelo *App BB* o *duplo SIM* do *domicílio fiscal* e, em seguida, o *duplo SIM* do *Rende Fácil*. ✅\n\nSe preferir não ativar agora, é só nos avisar. Por segurança, nunca pedimos senhas ou códigos por mensagem.'},
+  {id:'m15', titulo:'Tentei contato · Melhor horário', texto:'{saudacao}, {primeiro_nome}! Aqui é {funcionario}, da Plataforma de Soluções do Banco do Brasil.\n\nTentei falar com você agora há pouco, mas não consegui contato. 😊\n\nQual o melhor horário para eu entrar em contato com você? Se preferir, pode me responder por aqui mesmo.\n\nPor segurança, nunca pedimos senhas ou códigos por mensagem.'},
   {id:'m1', titulo:'Apresentação', texto:'{saudacao}, {primeiro_nome}! Tudo bem? Sou {funcionario}, da sua agência do Banco do Brasil ({nome_agencia}). Estou à disposição para o que precisar.\n\nPor segurança, lembramos que o BB nunca pede senhas, códigos ou dados de cartão por mensagem.'},
   {id:'m2', titulo:'Retorno de solicitação', texto:'{saudacao}, {primeiro_nome}! Aqui é {funcionario}, da agência {agencia} – {nome_agencia} do Banco do Brasil. Estou retornando sobre a sua solicitação. Você tem um momento para conversarmos?'},
   {id:'m3', titulo:'Agendar atendimento', texto:'{saudacao}, {primeiro_nome}! Sou {funcionario}, do Banco do Brasil. Gostaria de agendar um atendimento com você. Qual o melhor dia e horário?'},
@@ -586,7 +592,7 @@ const INFO_MODELOS = {
   m11:{prod:'Previdência', curto:'Fim de ano', desc:'Já faz aportes · IR até 31/12'},
   m12:{prod:'Previdência', curto:'Ao longo do ano', desc:'Já faz aportes · qualquer época'},
   m9:{prod:'Ourocap', curto:'Renovação', desc:'Perto do fim do prazo'},
-  m1:{prod:'Geral', curto:'Apresentação', desc:''}, m2:{prod:'Geral', curto:'Retorno de solicitação', desc:''}, m3:{prod:'Geral', curto:'Agendar atendimento', desc:''},
+  m15:{prod:'Geral', curto:'Tentei contato · Melhor horário', desc:'Avisa da tentativa e pergunta o melhor horário'}, m1:{prod:'Geral', curto:'Apresentação', desc:''}, m2:{prod:'Geral', curto:'Retorno de solicitação', desc:''}, m3:{prod:'Geral', curto:'Agendar atendimento', desc:''},
   m4:{prod:'Geral', curto:'Atualização cadastral', desc:''}, m5:{prod:'Geral', curto:'Alerta de segurança', desc:''}
 };
 const ORDEM_BLOCOS = ['Rende Fácil','CDC','Previdência','Ourocap','Geral'];
@@ -1442,9 +1448,12 @@ function renderLista(){
   const nf = fila().length;
   $('#btnRodada').textContent = nf ? `▶️ Iniciar rodada de envios (${nf} na fila)` : '✅ Nenhum cliente na fila de envio';
   $('#btnRodada').disabled = !nf;
-  const ordem = DB.config.ordem || 'recentes';
-  const t = c => new Date(c.ultimoContato || c.criadoEm).getTime();
-  arr.sort(ordem === 'nome' ? (a, b) => a.nome.localeCompare(b.nome, 'pt-BR') : ordem === 'antigos' ? (a, b) => t(a) - t(b) : (a, b) => t(b) - t(a));
+  const ordem = DB.config.ordem === 'az' ? 'az' : 'envio';
+  /* data de envio: mais recente no topo; quem ainda não recebeu mensagem vai para o fim (mais recente cadastro primeiro) */
+  const env = c => c.ultimoContato ? new Date(c.ultimoContato).getTime() : 0;
+  arr.sort(ordem === 'az' ? (a, b) => tituloCase(a.nome).localeCompare(tituloCase(b.nome), 'pt-BR')
+    : (a, b) => (env(b) - env(a)) || (new Date(b.criadoEm || 0) - new Date(a.criadoEm || 0)));
+  document.querySelectorAll('#tfOrdem button').forEach(b => b.classList.toggle('on', b.dataset.o === ordem));
   const icone = c => { const m = marca(c);
     if(m === 'fechou') return '<span class="ic ok" aria-label="Fechou" style="color:#0f5a3c;font-weight:800">✓</span>';
     if(m === 'recusou') return '<span class="ic no" aria-label="Recusou" style="color:#8c2a17;font-weight:800">✕</span>';
@@ -1452,7 +1461,7 @@ function renderLista(){
     if(m === 'enviado') return `<span class="ldata">${new Date(c.ultimoContato).toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'})}</span>`;
     return '<span class="lpend" aria-label="Pendente"></span>'; };
   const prod = c => { const g = c.grupos || []; return g.length ? esc(g[0]) + (g.length > 1 ? ' +' + (g.length - 1) : '') : '—'; };
-  const linha = c => `<div class="lrow${selecao && selecao.has(c.id) ? ' sel' : ''}" data-id="${esc(c.id)}"><div class="lhead"><span class="lnome">${selecao ? `<i class="ck">${selecao.has(c.id) ? '✓' : ''}</i>` : ''}${esc(tituloCase(c.nome))}</span><span class="lmci">${esc(c.mci || '—')}</span><span class="lst">${icone(c)}</span></div>
+  const linha = (c, i) => `${ordem === 'envio' && !c.ultimoContato && (i === 0 || arr[i - 1].ultimoContato) ? '<p class="lgrupo">Ainda não enviados</p>' : ''}<div class="lrow${selecao && selecao.has(c.id) ? ' sel' : ''}" data-id="${esc(c.id)}"><div class="lhead"><span class="lnum">${i + 1}</span><span class="lnome">${selecao ? `<i class="ck">${selecao.has(c.id) ? '✓' : ''}</i>` : ''}${esc(tituloCase(c.nome))}</span><span class="lmci">${esc(c.mci || '—')}</span><span class="lst">${icone(c)}</span></div>
     <div class="ldet">Ag. ${esc(c.agencia || '-')} · Cc. ${esc(c.conta || '-')} · MCI ${esc(c.mci || '-')}<br>Celular ${esc(fmtTel(c.telefone))}${(c.grupos || []).length > 1 ? '<br>Produtos: ' + c.grupos.map(g => esc(g) + (etapa(c, g) === 'fechado' ? ' ✓' : etapa(c, g) === 'recusou' ? ' ✕' : '')).join(', ') : ''}
       <div class="qa">${marca(c) === 'pendente' ? '<button data-q="abrir" style="flex:1">💬 Abrir e enviar mensagem</button>' : '<button data-q="fechou" class="f">✓ Fechou</button><button data-q="recusou" class="r">✕ Recusou</button><button data-q="abrir">💬 Abrir</button>'}</div></div></div>`;
   atualizarBarraSel();
@@ -1579,6 +1588,7 @@ function noPeriodo(c, fs, per){
   return ds.some(t => t >= lim);
 }
 $('#busca').oninput = renderLista;
+document.querySelectorAll('#tfOrdem button').forEach(b => b.onclick = async () => { DB.config.ordem = b.dataset.o; await salvarDB(); renderLista(); });
 
 let atual = null;
 function abrirDet(id){
