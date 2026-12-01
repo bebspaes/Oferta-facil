@@ -89,10 +89,14 @@ body.selecionando #buscaBar{display:none}
 #selBar span{flex:1;font-weight:700;font-size:14px;padding-left:6px}#selBar button{border:0;border-radius:12px;padding:10px 10px;font-weight:700;font-size:13.5px;background:#fff;color:var(--pri)}#selBar .dz{background:#fdecea;color:#8c2a17}#selBar #btnSelX{background:rgba(255,255,255,.15);color:#fff;width:40px}
 #selBar.hidden{display:none}
 #topoFiltro{position:sticky;top:var(--filtroTop,130px);z-index:3;background:#fff;border-radius:16px;padding:8px 8px 10px;box-shadow:var(--sh);margin:0 0 8px}
-.tfL{font-size:11.5px;color:var(--mut);margin:2px 4px 5px;font-weight:600}.tfL+.tfChips{margin-bottom:6px}
-.tfChips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}.tfChips::-webkit-scrollbar{display:none}
-.tfChips button{flex:none;font-size:13px;padding:7px 11px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--mut);font-weight:600;white-space:nowrap}
-.tfChips button b{font-weight:800;margin-left:4px;opacity:.75}.tfChips button.on{background:var(--pri);border-color:var(--pri);color:#fff}.tfChips button.x{background:var(--acc);border-color:var(--acc);color:var(--pri)}
+.tfChips{display:flex;flex-wrap:wrap;gap:5px}
+.tfChips button{font-size:12px;padding:4px 10px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--mut);font-weight:600;white-space:nowrap;line-height:1.4}
+.tfChips button b{font-weight:800;margin-left:3px;opacity:.7}.tfChips button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.tfSep{height:1px;background:var(--line);margin:8px 2px}
+#tfExtra button{font-size:12px;padding:4px 10px;border-radius:999px;border:0;background:var(--acc);color:var(--pri);font-weight:700;margin:0 0 6px}
+.tfSeg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:#EEF2F7;border-radius:12px;padding:3px}
+.tfSeg button{border:0;background:none;border-radius:9px;padding:5px 0;font-size:11px;color:var(--mut);font-weight:600;line-height:1.2}
+.tfSeg button b{display:block;font-size:14px;font-weight:800;color:var(--ink)}.tfSeg button.on{background:var(--pri);color:#fff}.tfSeg button.on b{color:#fff}
 .lmci{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums;letter-spacing:.2px}
 .pinMsg{min-height:20px;margin:14px 0 0;color:#FCA5A5;font-size:14px;font-weight:600}
 .pinEsq{margin-top:22px;background:none;border:0;color:#94A3B8;font-size:13.5px;text-decoration:underline}
@@ -350,8 +354,10 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}.tb th,.tb td{text-a
       <button class="btn yel" id="btnRodada" style="margin:0 0 10px">▶️ Iniciar rodada de envios</button>
       <div id="selBar" class="hidden"><span id="selInfo"></span><button id="btnSelNome">✏️ Editar nome</button><button id="btnSelExc" class="dz">🗑️ Excluir</button><button id="btnSelX" aria-label="Cancelar seleção">✕</button></div>
       <div id="topoFiltro">
-        <p class="tfL">Produtos</p><div class="tfChips" id="tfProd"></div>
-        <p class="tfL">Situação</p><div class="tfChips" id="tfSit"></div>
+        <div class="tfChips" id="tfProd"></div>
+        <div class="tfSep"></div>
+        <div id="tfExtra"></div>
+        <div class="tfSeg" id="tfSit"></div>
       </div>
       <select id="fltStatus" class="hidden"><option value=""></option><option value="ofertados"></option><option value="responderam"></option><option value="pendente"></option><option value="enviado"></option><option value="fechou"></option><option value="recusou"></option></select>
       <div id="buscaBar">
@@ -882,7 +888,7 @@ let abaAtual = 'novo';
   const limpar = el => { el.style.transition = ''; el.style.transform = ''; el.style.opacity = ''; el.style.willChange = ''; };
   const vizinha = dir => { const i = ABAS.indexOf(abaAtual) + dir; return i >= 0 && i < ABAS.length ? ABAS[i] : null; };
   app.addEventListener('touchstart', e => {
-    ativo = e.touches.length === 1 && !e.target.closest('input,textarea,select,canvas,#cropBox,.chips,.noSwipe') && !document.querySelector('.overlay:not(.hidden)');
+    ativo = e.touches.length === 1 && !e.target.closest('input,textarea,select,canvas,#cropBox,.chips,.noSwipe,#topoFiltro,#buscaBar,#selBar') && !document.querySelector('.overlay:not(.hidden)');
     if(!ativo) return;
     x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); dx = 0; modo = null;
     sec = document.getElementById('t-' + abaAtual);
@@ -1419,14 +1425,16 @@ function renderLista(){
   const okBusca = c => !q || c.nome.toLowerCase().includes(q) || (qd && ((c.telefone || '').replace(/\D/g, '').includes(qd) || (c.mci || '').includes(qd)));
   const okSit = (c, f) => passaFiltro(c, f) && noPeriodo(c, f);
   /* chips do topo: produtos (vários) e situação (um) — contagens cruzadas */
-  $('#tfProd').innerHTML = `<button data-p="" class="${prodSel.size ? '' : 'on'}">Todos</button>` + DB.config.grupos.map(g => [g, DB.clientes.filter(c => (c.grupos || []).includes(g) && okSit(c, fs)).length, DB.clientes.some(c => (c.grupos || []).includes(g))])
-    .sort((x, y) => (y[2] - x[2]) || (y[1] - x[1])).map(([g, n]) => `<button data-p="${esc(g)}" class="${prodSel.has(g) ? 'on' : ''}">${esc(g)}<b>${n}</b></button>`).join('');
+  /* só produtos que têm cliente cadastrado */
+  $('#tfProd').innerHTML = `<button data-p="" class="${prodSel.size ? '' : 'on'}">Todos</button>` + DB.config.grupos.filter(g => DB.clientes.some(c => (c.grupos || []).includes(g)))
+    .map(g => [g, DB.clientes.filter(c => (c.grupos || []).includes(g) && okSit(c, fs)).length]).sort((x, y) => y[1] - x[1])
+    .map(([g, n]) => `<button data-p="${esc(g)}" class="${prodSel.has(g) ? 'on' : ''}">${esc(g)}<b>${n}</b></button>`).join('');
   const SIT = [['', 'Todos'], ['pendente', 'Pendentes'], ['enviado', 'Enviados'], ['fechou', 'Fecharam'], ['recusou', 'Recusaram']];
   const extra = fs && !SIT.some(x => x[0] === fs) ? NOME_FILTRO[fs] : '';
-  $('#tfSit').innerHTML = (extra || filtroPeriodo ? `<button class="x" data-s="__x">${esc([extra, filtroPeriodo && 'últimos ' + filtroPeriodo + ' dias'].filter(Boolean).join(' · '))} ✕</button>` : '')
-    + SIT.map(([f, t]) => `<button data-s="${f}" class="${fs === f && !extra ? 'on' : ''}">${t}${f ? `<b>${DB.clientes.filter(c => okProd(c) && okSit(c, f)).length}</b>` : ''}</button>`).join('');
+  $('#tfExtra').innerHTML = extra || filtroPeriodo ? `<button data-s="__x">${esc([extra, filtroPeriodo && 'últimos ' + filtroPeriodo + ' dias'].filter(Boolean).join(' · '))} ✕</button>` : '';
+  $('#tfSit').innerHTML = SIT.map(([f, t]) => `<button data-s="${f}" class="${fs === f && !extra ? 'on' : ''}"><b>${DB.clientes.filter(c => okProd(c) && (f ? okSit(c, f) : noPeriodo(c, ''))).length}</b>${t}</button>`).join('');
   $('#tfProd').querySelectorAll('button').forEach(b => b.onclick = () => { const g = b.dataset.p; if(!g) prodSel.clear(); else prodSel.has(g) ? prodSel.delete(g) : prodSel.add(g); renderLista(); });
-  $('#tfSit').querySelectorAll('button').forEach(b => b.onclick = () => { if(b.dataset.s === '__x'){ $('#fltStatus').value = ''; filtroPeriodo = 0; } else { $('#fltStatus').value = b.dataset.s; filtroPeriodo = 0; } renderLista(); });
+  document.querySelectorAll('#tfSit button, #tfExtra button').forEach(b => b.onclick = () => { if(b.dataset.s === '__x'){ $('#fltStatus').value = ''; filtroPeriodo = 0; } else { $('#fltStatus').value = b.dataset.s; filtroPeriodo = 0; } renderLista(); });
   const fg = '';
   const arr = DB.clientes.filter(c => okBusca(c) && okProd(c) && okSit(c, fs));
   const ativos = [fs && NOME_FILTRO[fs], ...prodSel, filtroPeriodo && `últimos ${filtroPeriodo} dias`].filter(Boolean);
