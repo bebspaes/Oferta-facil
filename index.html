@@ -31,10 +31,10 @@ button,input,select,textarea{font:inherit}
 nav{display:flex;background:#fff;position:sticky;top:var(--navTop,56px);z-index:4;margin:10px 10px 0;border-radius:18px;padding:4px;box-shadow:var(--sh)}
 nav button{flex:1;border:0;background:none;padding:6px 1px 5px;font-size:11px;white-space:nowrap;color:var(--mut);border-radius:14px}nav button i{display:block;font-style:normal;font-size:18px;line-height:1.2}
 nav button.on{background:var(--pri);color:#fff;font-weight:700}
-main{padding:14px;max-width:640px;margin:0 auto;padding-bottom:90px;overflow-x:hidden}
+main{padding:14px;max-width:640px;margin:0 auto;padding-bottom:90px;overflow-x:clip}
 body.arrastando #buscaBar{opacity:0;pointer-events:none}#buscaBar{transition:opacity .15s}
 #buscaBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(620px,calc(100% - 20px));box-sizing:border-box;background:#fff;border-radius:18px;padding:8px;box-shadow:0 -2px 18px rgba(15,23,42,.16);z-index:6}
-#buscaBar #filtroBox{margin-bottom:6px}#buscaBar .filtros{margin:0 0 6px}
+
 #t-clientes #listaView{padding-bottom:70px}
 .card{background:var(--card);border:0;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
 .card.plain{background:none;box-shadow:none;padding:0}
@@ -88,6 +88,12 @@ body.selecionando #buscaBar{display:none}
 #selBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(620px,calc(100% - 20px));box-sizing:border-box;background:var(--pri);color:#fff;border-radius:18px;padding:8px;display:flex;align-items:center;gap:6px;z-index:7;box-shadow:0 -2px 18px rgba(15,23,42,.25)}
 #selBar span{flex:1;font-weight:700;font-size:14px;padding-left:6px}#selBar button{border:0;border-radius:12px;padding:10px 10px;font-weight:700;font-size:13.5px;background:#fff;color:var(--pri)}#selBar .dz{background:#fdecea;color:#8c2a17}#selBar #btnSelX{background:rgba(255,255,255,.15);color:#fff;width:40px}
 #selBar.hidden{display:none}
+#topoFiltro{position:sticky;top:var(--filtroTop,130px);z-index:3;background:#fff;border-radius:16px;padding:8px 8px 10px;box-shadow:var(--sh);margin:0 0 8px}
+.tfL{font-size:11.5px;color:var(--mut);margin:2px 4px 5px;font-weight:600}.tfL+.tfChips{margin-bottom:6px}
+.tfChips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}.tfChips::-webkit-scrollbar{display:none}
+.tfChips button{flex:none;font-size:13px;padding:7px 11px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--mut);font-weight:600;white-space:nowrap}
+.tfChips button b{font-weight:800;margin-left:4px;opacity:.75}.tfChips button.on{background:var(--pri);border-color:var(--pri);color:#fff}.tfChips button.x{background:var(--acc);border-color:var(--acc);color:var(--pri)}
+.lmci{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums;letter-spacing:.2px}
 .pinMsg{min-height:20px;margin:14px 0 0;color:#FCA5A5;font-size:14px;font-weight:600}
 .pinEsq{margin-top:22px;background:none;border:0;color:#94A3B8;font-size:13.5px;text-decoration:underline}
 .fileHid{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
@@ -115,7 +121,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}.tb th,.tb td{text-a
 .dots{display:flex;justify-content:center;gap:18px;margin:14px 0 26px;min-height:16px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.7);display:block}.dots i.f{background:var(--acc);border-color:var(--acc)}
 .teclado{display:grid;grid-template-columns:repeat(3,72px);gap:18px 26px;justify-content:center;margin:0 auto}.teclado button{width:72px;height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.10);color:#fff;font-size:28px;font-weight:600;-webkit-tap-highlight-color:transparent}.teclado button:active{background:var(--acc);color:var(--pri)}.teclado button[data-d=x]{background:none;font-size:24px}
 .lrow{background:#fff;border-radius:16px;padding:12px 14px;margin-top:8px;cursor:pointer;box-shadow:var(--sh)}
-.lhead{display:grid;grid-template-columns:minmax(0,1fr) 96px 40px;align-items:center;gap:8px}.lnome{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:14.5px}
+.lhead{display:grid;grid-template-columns:minmax(0,1fr) 92px 44px;align-items:center;gap:8px}.lnome{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:14.5px}
 .lprod{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}.lst{display:flex;justify-content:center}
 .ic{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center}.ic.ok{background:#e7f5ee}.ic.no{background:#fbe9e7}
 .ldata{font-size:12.5px;font-weight:700;color:#334155}.lpend{width:10px;height:10px;border-radius:50%;background:#e9a94f}.lret{font-size:11px;font-weight:700;background:var(--acc);color:var(--pri);border-radius:8px;padding:2px 6px}
@@ -343,19 +349,13 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}.tb th,.tb td{text-a
     <div class="card plain">
       <button class="btn yel" id="btnRodada" style="margin:0 0 10px">▶️ Iniciar rodada de envios</button>
       <div id="selBar" class="hidden"><span id="selInfo"></span><button id="btnSelNome">✏️ Editar nome</button><button id="btnSelExc" class="dz">🗑️ Excluir</button><button id="btnSelX" aria-label="Cancelar seleção">✕</button></div>
+      <div id="topoFiltro">
+        <p class="tfL">Produtos</p><div class="tfChips" id="tfProd"></div>
+        <p class="tfL">Situação</p><div class="tfChips" id="tfSit"></div>
+      </div>
+      <select id="fltStatus" class="hidden"><option value=""></option><option value="ofertados"></option><option value="responderam"></option><option value="pendente"></option><option value="enviado"></option><option value="fechou"></option><option value="recusou"></option></select>
       <div id="buscaBar">
-      <div id="filtroAtivo" class="hidden"></div>
-      <div id="filtroBox" class="hidden">
-        <div class="filtros">
-          <select id="fltStatus"><option value="">Todas as situações</option><option value="ofertados">Ofertados (já enviados)</option><option value="responderam">Responderam</option><option value="pendente">Pendentes</option><option value="enviado">Enviados</option><option value="fechou">Fecharam</option><option value="recusou">Recusaram</option></select>
-          <select id="fltGrupo"><option value="">Todos os produtos</option></select>
-        </div>
-        <div class="filtros"><select id="optOrdem"><option value="recentes">Mais recentes</option><option value="nome">Nome (A–Z)</option><option value="antigos">Sem contato há mais tempo</option></select></div>
-      </div>
-      <div style="display:flex;gap:6px">
-        <input id="busca" placeholder="🔎 Nome ou final do celular" autocomplete="off" style="flex:1;min-width:0">
-        <button class="btnIcon" id="btnFiltro" aria-label="Filtrar e ordenar">⚙️</button>
-      </div>
+        <input id="busca" placeholder="🔎 Nome, MCI ou final do celular" autocomplete="off" style="width:100%;box-sizing:border-box">
       </div>
       <div id="lista" style="margin-top:6px"></div>
       <div class="legenda"><span><span class="ic ok" style="display:inline-flex;width:16px;height:16px;vertical-align:-3px">✓</span> Fechou</span><span><span class="ic no" style="display:inline-flex;width:16px;height:16px;vertical-align:-3px;color:#8c2a17">✕</span> Recusou</span><span>Enviado</span><span><span class="lpend" style="display:inline-block;width:8px;height:8px"></span> Pendente</span></div>
@@ -868,8 +868,8 @@ addEventListener('popstate', e => {
   navAplicando = true;
   const st = e.state || {t:'novo'};
   if(st.det && DB.clientes.some(c => c.id === st.det)){ aba('clientes'); abrirDet(st.det); }
-  else { if((st.t || 'novo') !== 'clientes'){ $('#fltStatus').value = ''; $('#fltGrupo').value = ''; filtroPeriodo = 0; }
-    aba(st.t || 'novo'); if((st.t || 'novo') === 'clientes'){ if(!st.flt){ $('#fltStatus').value = ''; $('#fltGrupo').value = ''; filtroPeriodo = 0; } fecharDet(); } }
+  else { if((st.t || 'novo') !== 'clientes'){ $('#fltStatus').value = ''; prodSel.clear(); filtroPeriodo = 0; }
+    aba(st.t || 'novo'); if((st.t || 'novo') === 'clientes'){ if(!st.flt){ $('#fltStatus').value = ''; prodSel.clear(); filtroPeriodo = 0; } fecharDet(); } }
   navAplicando = false;
 });
 const ABAS = ['novo','clientes','painel','modelos','config'];
@@ -1412,18 +1412,29 @@ function renderLista(){
   if(aplicarRegras()) salvarDB();
   renderLeva();
   const q = $('#busca').value.trim().toLowerCase(), qd = q.replace(/\D/g, '');
-  const fs = $('#fltStatus').value, gsel = $('#fltGrupo'), fg = gsel.value;
-  gsel.innerHTML = '<option value="">Todos os produtos</option>' + DB.config.grupos.map(g => `<option ${g === fg ? 'selected' : ''}>${esc(g)}</option>`).join('');
-  const arr = DB.clientes.filter(c => (!q || c.nome.toLowerCase().includes(q) || (qd && ((c.telefone || '').replace(/\D/g, '').endsWith(qd) || (c.telefone || '').replace(/\D/g, '').includes(qd) || (c.mci || '').includes(qd))))
-    && passaFiltro(c, fs) && (!fg || (c.grupos || []).includes(fg)) && noPeriodo(c, fs));
-  const ativos = [fs && NOME_FILTRO[fs], fg, filtroPeriodo && `últimos ${filtroPeriodo} dias`].filter(Boolean);
-  $('#filtroAtivo').innerHTML = ativos.length ? `<button id="limparFiltro" class="fChip"><span>🔎 Filtro: <b>${esc(ativos.join(' · '))}</b></span><span class="x">✕ limpar</span></button>` : '';
-  mostrar('#filtroAtivo', ativos.length > 0);
-  if(ativos.length){ $('#limparFiltro').onclick = () => { const st = history.state || {}; if(st.flt && !st.deDados) history.back(); else { limparFiltros(); if(st.flt) history.replaceState({t:'clientes'}, ''); } }; if(!abrindoFiltro && !(history.state && (history.state.flt || history.state.det)) && $('#t-clientes') && !$('#t-clientes').classList.contains('hidden')) pushNav({t:'clientes', flt:1}); }
+  const fs = $('#fltStatus').value;
+  ajustarTopo();
+  [...prodSel].forEach(g => { if(!DB.config.grupos.includes(g)) prodSel.delete(g); });
+  const okProd = c => !prodSel.size || (c.grupos || []).some(g => prodSel.has(g));
+  const okBusca = c => !q || c.nome.toLowerCase().includes(q) || (qd && ((c.telefone || '').replace(/\D/g, '').includes(qd) || (c.mci || '').includes(qd)));
+  const okSit = (c, f) => passaFiltro(c, f) && noPeriodo(c, f);
+  /* chips do topo: produtos (vários) e situação (um) — contagens cruzadas */
+  $('#tfProd').innerHTML = `<button data-p="" class="${prodSel.size ? '' : 'on'}">Todos</button>` + DB.config.grupos.map(g => [g, DB.clientes.filter(c => (c.grupos || []).includes(g) && okSit(c, fs)).length, DB.clientes.some(c => (c.grupos || []).includes(g))])
+    .sort((x, y) => (y[2] - x[2]) || (y[1] - x[1])).map(([g, n]) => `<button data-p="${esc(g)}" class="${prodSel.has(g) ? 'on' : ''}">${esc(g)}<b>${n}</b></button>`).join('');
+  const SIT = [['', 'Todos'], ['pendente', 'Pendentes'], ['enviado', 'Enviados'], ['fechou', 'Fecharam'], ['recusou', 'Recusaram']];
+  const extra = fs && !SIT.some(x => x[0] === fs) ? NOME_FILTRO[fs] : '';
+  $('#tfSit').innerHTML = (extra || filtroPeriodo ? `<button class="x" data-s="__x">${esc([extra, filtroPeriodo && 'últimos ' + filtroPeriodo + ' dias'].filter(Boolean).join(' · '))} ✕</button>` : '')
+    + SIT.map(([f, t]) => `<button data-s="${f}" class="${fs === f && !extra ? 'on' : ''}">${t}${f ? `<b>${DB.clientes.filter(c => okProd(c) && okSit(c, f)).length}</b>` : ''}</button>`).join('');
+  $('#tfProd').querySelectorAll('button').forEach(b => b.onclick = () => { const g = b.dataset.p; if(!g) prodSel.clear(); else prodSel.has(g) ? prodSel.delete(g) : prodSel.add(g); renderLista(); });
+  $('#tfSit').querySelectorAll('button').forEach(b => b.onclick = () => { if(b.dataset.s === '__x'){ $('#fltStatus').value = ''; filtroPeriodo = 0; } else { $('#fltStatus').value = b.dataset.s; filtroPeriodo = 0; } renderLista(); });
+  const fg = '';
+  const arr = DB.clientes.filter(c => okBusca(c) && okProd(c) && okSit(c, fs));
+  const ativos = [fs && NOME_FILTRO[fs], ...prodSel, filtroPeriodo && `últimos ${filtroPeriodo} dias`].filter(Boolean);
+  if(ativos.length){ if(!abrindoFiltro && !(history.state && (history.state.flt || history.state.det)) && $('#t-clientes') && !$('#t-clientes').classList.contains('hidden')) pushNav({t:'clientes', flt:1}); }
   const nf = fila().length;
   $('#btnRodada').textContent = nf ? `▶️ Iniciar rodada de envios (${nf} na fila)` : '✅ Nenhum cliente na fila de envio';
   $('#btnRodada').disabled = !nf;
-  const ordem = DB.config.ordem || 'recentes'; $('#optOrdem').value = ordem;
+  const ordem = DB.config.ordem || 'recentes';
   const t = c => new Date(c.ultimoContato || c.criadoEm).getTime();
   arr.sort(ordem === 'nome' ? (a, b) => a.nome.localeCompare(b.nome, 'pt-BR') : ordem === 'antigos' ? (a, b) => t(a) - t(b) : (a, b) => t(b) - t(a));
   const icone = c => { const m = marca(c);
@@ -1433,7 +1444,7 @@ function renderLista(){
     if(m === 'enviado') return `<span class="ldata">${new Date(c.ultimoContato).toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'})}</span>`;
     return '<span class="lpend" aria-label="Pendente"></span>'; };
   const prod = c => { const g = c.grupos || []; return g.length ? esc(g[0]) + (g.length > 1 ? ' +' + (g.length - 1) : '') : '—'; };
-  const linha = c => `<div class="lrow${selecao && selecao.has(c.id) ? ' sel' : ''}" data-id="${esc(c.id)}"><div class="lhead"><span class="lnome">${selecao ? `<i class="ck">${selecao.has(c.id) ? '✓' : ''}</i>` : ''}${esc(tituloCase(c.nome))}</span><span class="lprod">${prod(c)}</span><span class="lst">${icone(c)}</span></div>
+  const linha = c => `<div class="lrow${selecao && selecao.has(c.id) ? ' sel' : ''}" data-id="${esc(c.id)}"><div class="lhead"><span class="lnome">${selecao ? `<i class="ck">${selecao.has(c.id) ? '✓' : ''}</i>` : ''}${esc(tituloCase(c.nome))}</span><span class="lmci">${esc(c.mci || '—')}</span><span class="lst">${icone(c)}</span></div>
     <div class="ldet">Ag. ${esc(c.agencia || '-')} · Cc. ${esc(c.conta || '-')} · MCI ${esc(c.mci || '-')}<br>Celular ${esc(fmtTel(c.telefone))}${(c.grupos || []).length > 1 ? '<br>Produtos: ' + c.grupos.map(g => esc(g) + (etapa(c, g) === 'fechado' ? ' ✓' : etapa(c, g) === 'recusou' ? ' ✕' : '')).join(', ') : ''}
       <div class="qa">${marca(c) === 'pendente' ? '<button data-q="abrir" style="flex:1">💬 Abrir e enviar mensagem</button>' : '<button data-q="fechou" class="f">✓ Fechou</button><button data-q="recusou" class="r">✕ Recusou</button><button data-q="abrir">💬 Abrir</button>'}</div></div></div>`;
   atualizarBarraSel();
@@ -1454,7 +1465,6 @@ function renderLista(){
     el.querySelectorAll('[data-q]').forEach(b => b.onclick = async ev => { ev.stopPropagation(); if(b.dataset.q === 'abrir') abrirDet(c.id); else await respostaRapida(c, b.dataset.q); });
   });
 }
-$('#btnFiltro').onclick = () => $('#filtroBox').classList.toggle('hidden');
 $('#btnSelX').onclick = () => sairSelecao();
 $('#btnSelNome').onclick = async () => {
   const c = DB.clientes.find(x => selecao.has(x.id)); if(!c) return;
@@ -1467,9 +1477,9 @@ $('#btnSelExc').onclick = async () => {
   DB.clientes = DB.clientes.filter(c => !selecao.has(c.id)); await salvarDB(); toast(`${n} cliente(s) excluído(s).`); sairSelecao();
 };
 function abrirFiltrado(f, g, per){
-  $('#fltStatus').value = f || ''; $('#fltGrupo').value = ''; filtroPeriodo = per || 0; $('#busca').value = '';
+  $('#fltStatus').value = f || ''; prodSel = new Set(g ? [g] : []); filtroPeriodo = per || 0; $('#busca').value = '';
   abrindoFiltro = true; aba('clientes'); abrindoFiltro = false; history.replaceState({t:'clientes', flt:1, deDados:1}, '');   // voltar leva direto para Dados
-  if(g){ renderLista(); $('#fltGrupo').value = g; } fecharDet();
+  fecharDet();
 }
 function fmtTel(t){ const d = String(t || '').replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, ''); return d.length === 11 ? `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}` : d.length === 10 ? `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}` : (t || '-'); }
 function aguardando(){ return DB.clientes.filter(c => ['contatado','sem_resposta'].includes(c.status) || (c.status === 'respondeu' && (c.grupos || []).some(g => ['aberto','negociando'].includes(etapa(c, g))))).sort((a, b) => new Date(b.ultimoContato || 0) - new Date(a.ultimoContato || 0)); }
@@ -1526,8 +1536,8 @@ function irProximo(){
   rodada = false; const l = levaAtual(); if(l) l.fim = hoje(); salvarDB(); fecharDet(); scrollTo(0, 0);
   toast(l && l.itens.length ? `✅ Rodada concluída: ${l.itens.length} cliente(s). Toque em “Enviar lista por e-mail”.` : '✅ Rodada concluída!', 6000); return false;
 }
-$('#optOrdem').onchange = async () => { DB.config.ordem = $('#optOrdem').value; await salvarDB(); renderLista(); };
-function limparFiltros(){ $('#fltStatus').value = ''; $('#fltGrupo').value = ''; filtroPeriodo = 0; renderLista(); }
+let prodSel = new Set();
+function limparFiltros(){ $('#fltStatus').value = ''; prodSel.clear(); filtroPeriodo = 0; renderLista(); }
 let filtroPeriodo = 0, abrindoFiltro = false;
 /* manda MCIs para o e-mail do próprio funcionário (para conferir no sistema do banco) */
 function enviarMcisEmail(lista, descr){
@@ -1560,7 +1570,7 @@ function noPeriodo(c, fs, per){
   if(fs === 'fechou' || fs === 'recusou') return resultados(c, fs === 'fechou' ? 'fechado' : 'recusou').some(t => t >= lim);
   return ds.some(t => t >= lim);
 }
-$('#busca').oninput = renderLista; $('#fltStatus').onchange = renderLista; $('#fltGrupo').onchange = renderLista;
+$('#busca').oninput = renderLista;
 
 let atual = null;
 function abrirDet(id){
@@ -1946,7 +1956,7 @@ $('#btnNovoCodigo').onclick = () => {
 };
 $('#btnApagarTudo').onclick = apagarTudo;
 
-const ajustarTopo = () => document.documentElement.style.setProperty('--navTop', document.querySelector('.bar').offsetHeight + 'px');
+function ajustarTopo(){ const h = document.querySelector('.bar').offsetHeight; document.documentElement.style.setProperty('--navTop', h + 'px'); const nv = document.querySelector('nav'); document.documentElement.style.setProperty('--filtroTop', (h + (nv && nv.offsetHeight ? nv.offsetHeight + 14 : 70)) + 'px'); }
 ajustarTopo(); addEventListener('resize', ajustarTopo);
 /* =================== PWA: funciona offline e pode ser instalado =================== */
 if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
