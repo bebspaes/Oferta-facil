@@ -29,7 +29,7 @@ button,input,select,textarea{font:inherit}
 .bar h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.3px}
 .bar small{display:block;color:#FCD34D;font-size:12.5px}
 nav{display:flex;background:#fff;position:sticky;top:var(--navTop,56px);z-index:4;margin:10px 10px 0;border-radius:18px;padding:4px;box-shadow:var(--sh)}
-nav button{flex:1;border:0;background:none;padding:6px 1px 5px;font-size:11px;white-space:nowrap;color:var(--mut);border-radius:14px}nav button i{display:block;font-style:normal;font-size:18px;line-height:1.2}
+nav button{flex:1;border:0;background:none;padding:6px 1px 5px;font-size:11px;white-space:nowrap;color:var(--mut);border-radius:14px}nav button i{display:block;font-style:normal;line-height:1;height:22px;margin-bottom:2px}nav button i .svi{width:21px;height:21px;margin:0 auto}nav button.on i{color:var(--acc)}
 nav button.on{background:var(--pri);color:#fff;font-weight:700}
 main{padding:14px;max-width:640px;margin:0 auto;padding-bottom:90px;overflow-x:clip}
 body.arrastando #buscaBar{opacity:0;pointer-events:none}#buscaBar{transition:opacity .15s}
@@ -102,6 +102,23 @@ body.selecionando #buscaBar{display:none}
 .lgrupo{font-size:12px;color:var(--mut);font-weight:600;margin:10px 4px 6px}
 .tfOrd{display:flex;align-items:center;gap:5px;margin-top:8px}.tfOrd span{font-size:11.5px;color:var(--mut);font-weight:600;margin:0 4px 0 2px}
 .tfOrd button{flex:1;font-size:12px;padding:5px 0;border-radius:9px;border:1.5px solid var(--line);background:#fff;color:var(--mut);font-weight:600}.tfOrd button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.nhOla{font-size:13.5px;color:var(--mut);margin:2px 2px 0}.nhNome{font-size:22px;font-weight:800;margin:0 2px 12px}
+.nhHero{display:flex;align-items:center;gap:14px;background:var(--pri);color:#fff;border-radius:20px;padding:16px;margin:0 0 10px;cursor:pointer;box-shadow:var(--sh)}
+.nhIc{width:54px;height:54px;border-radius:16px;background:var(--acc);color:var(--pri);display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+.nhTx b{display:block;font-size:17px;font-weight:800}.nhTx span{font-size:13px;color:#CBD5E1}.nhAr{margin-left:auto;font-size:30px;color:var(--acc);line-height:1}
+.nh3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.nhB{background:#fff;border:0;border-radius:18px;padding:12px 4px;text-align:center;box-shadow:var(--sh);cursor:pointer;color:var(--ink);font-family:inherit;display:block}
+button.nhB{margin:0;font:inherit;line-height:1.5;width:100%;height:100%;-webkit-appearance:none;appearance:none}label.nhB{line-height:1.5;margin:0}
+.nhBi{width:42px;height:42px;border-radius:13px;background:var(--pri);color:var(--acc);margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:21px}
+.nhB b{display:block;font-size:13.5px;font-weight:700}.nhB span:not(.nhBi){font-size:11.5px;color:var(--mut)}
+.nhCt{display:flex;justify-content:space-between;align-items:center;margin:0 0 4px}.nhCt h2{margin:0;font-size:16px}.nhCt button{border:0;background:none;color:var(--mut);text-decoration:underline;font-size:13px}
+.nhR{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}.nhR:first-of-type{border-top:0}
+.nhAv{width:34px;height:34px;border-radius:50%;background:#E2E8F0;color:var(--pri);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.nhR .tx{min-width:0;flex:1}.nhR .tx b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nhR .tx span{font-size:12px;color:var(--mut)}.nhR em{font-style:normal;font-size:12px;color:var(--mut);flex:none}
+.svi{width:22px;height:22px;display:block}
+.nhIc .svi{width:28px;height:28px}
+.blkT{display:inline-flex;align-items:center;gap:10px}.blkI{width:32px;height:32px;border-radius:9px;background:var(--pri);color:var(--acc);display:inline-flex;align-items:center;justify-content:center;flex:none}.blkI .svi{width:18px;height:18px}.blkI .ic13{background:none;color:var(--acc);font-size:11.5px}
+.prodTag{display:inline-flex;align-items:center;gap:6px}.prodTag .svi{width:15px;height:15px;color:var(--acc)}.prodTag .ic13{height:16px;font-size:10px}
 .pinMsg{min-height:20px;margin:14px 0 0;color:#FCA5A5;font-size:14px;font-weight:600}
 .pinEsq{margin-top:22px;background:none;border:0;color:#94A3B8;font-size:13.5px;text-decoration:underline}
 .fileHid{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
@@ -285,27 +302,30 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}.tb th,.tb td{text-a
 </div>
 
 <nav id="nav" class="hidden">
-  <button data-t="novo" class="on"><i>👤</i>Cadastrar</button>
-  <button data-t="clientes"><i>👥</i>Clientes</button>
-  <button data-t="painel"><i>📊</i>Dados</button>
-  <button data-t="modelos"><i>💬</i>Mensagens</button>
-  <button data-t="config"><i>⚙️</i>Ajustes</button>
+  <button data-t="novo" class="on"><i><svg class="svi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><path d="M19 8v6M16 11h6"/></svg></i>Cadastrar</button>
+  <button data-t="clientes"><i><svg class="svi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75M22 21v-2a4 4 0 0 0-3-3.85"/></svg></i>Clientes</button>
+  <button data-t="painel"><i><svg class="svi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-8"/></svg></i>Dados</button>
+  <button data-t="modelos"><i><svg class="svi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></i>Mensagens</button>
+  <button data-t="config"><i><svg class="svi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></i>Ajustes</button>
 </nav>
 
 <main id="app" class="hidden">
 
 <!-- ============ NOVO ============ -->
 <section id="t-novo">
-  <div class="card">
-    <h2>1. Foto ou captura de tela</h2>
-    <div class="row">
-      <label class="btn" style="margin:6px 0 0;color:#fff;font-size:15px">📷 Tirar foto
-        <input type="file" id="arqCam" accept="image/*" capture="environment" class="fileHid"></label>
-      <label class="btn sec" style="margin:6px 0 0;font-size:15px">🖼️ Galeria
-        <input type="file" id="arqGal" accept="image/*" class="fileHid"></label>
+  <div id="novoHome">
+    <p class="nhOla" id="nhOla"></p><p class="nhNome" id="nhNome"></p>
+    <label class="nhHero"><span class="nhIc"><svg class="svi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span><span class="nhTx"><b>Cadastrar cliente</b><span>Tire uma foto da tela de consulta</span></span><span class="nhAr">›</span>
+      <input type="file" id="arqCam" accept="image/*" capture="environment" class="fileHid"></label>
+    <div class="nh3">
+      <label class="nhB"><span class="nhBi"><svg class="svi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span><b>Galeria</b><span>Print salvo</span><input type="file" id="arqGal" accept="image/*" class="fileHid"></label>
+      <label class="nhB"><span class="nhBi"><svg class="svi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span><b>Lote / ZIP</b><span>Vários</span><input type="file" id="arqLote" accept="image/*,.zip,application/zip,application/x-zip-compressed" multiple class="fileHid"></label>
+      <button class="nhB" id="btnDigitar" type="button"><span class="nhBi"><svg class="svi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></span><b>Digitar</b><span>Sem foto</span></button>
     </div>
-    <label class="btn yel" style="margin:8px 0 0;font-size:15px">📚 Várias fotos ou arquivo ZIP (lote)
-      <input type="file" id="arqLote" accept="image/*,.zip,application/zip,application/x-zip-compressed" multiple class="fileHid"></label>
+    <div class="card" id="nhUlt"></div>
+  </div>
+  <div class="card hidden" id="cardFoto">
+    <h2>1. Ajuste a foto</h2>
     <div id="cropBox" class="hidden">
       <p class="note" style="margin:10px 0 6px">Arraste as <b>bordas amarelas</b> para deixar só o painel do cliente.</p>
       <canvas id="cv"></canvas>
@@ -331,8 +351,8 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}.tb th,.tb td{text-a
 
   <div class="hidden"><textarea id="txtOcr"></textarea><button id="btnParse"></button></div>
 
-  <div class="card">
-    <h2>2. Confira os dados</h2>
+  <div class="card hidden" id="cardForm">
+    <h2 id="formTit">2. Confira os dados</h2>
     <div id="parseAvisos"></div>
     <label>Nome do cliente</label><input id="fNome" autocomplete="off">
     <div class="row">
@@ -344,10 +364,10 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}.tb th,.tb td{text-a
       <div><label>MCI (9 dígitos)</label><input id="fMci" inputmode="numeric" maxlength="9" autocomplete="off"></div>
       <div><label>Celular (WhatsApp)</label><input id="fTel" inputmode="tel" autocomplete="off"></div>
     </div>
-    <label>Produtos a ofertar (toque para marcar)</label>
+    <label>Produto a ofertar</label>
     <div class="chips" id="fGrupos"></div>
     <button class="btn" id="btnSalvar">💾 Salvar e abrir mensagem</button>
-    <button class="btn sec" id="btnLimparNovo">Limpar</button>
+    <button class="btn sec" id="btnLimparNovo">Cancelar</button>
   </div>
 </section>
 
@@ -568,7 +588,7 @@ const MODELOS_PADRAO = [
   {id:'m11', titulo:'Previdência · Fim de ano (já faz aportes)', texto:'{saudacao}, {primeiro_nome}! Aqui é {funcionario}, da Plataforma de Soluções do Banco do Brasil.\n\nVi que você já tem o bom hábito de fazer *aportes extras* na sua *previdência*. Parabéns pela disciplina! 👏\n\nO fim do ano é um ótimo momento para mais um reforço. Se o seu plano for *PGBL* e você faz a declaração *completa* do IR, os aportes até *31/12* podem ajudar a reduzir o imposto deste ano (até 12% da renda bruta tributável).\n\nQuer que eu já prepare o seu próximo aporte? É só responder com o *valor*. Eu deixo tudo encaminhado e você só confirma pelo *App BB*, com mais segurança. 😉\n\nQualquer dúvida, é só responder esta mensagem. Por segurança, nunca pedimos senhas ou códigos por mensagem.'},
   {id:'m12', titulo:'Previdência · Ao longo do ano (já faz aportes)', texto:'{saudacao}, {primeiro_nome}! Aqui é {funcionario}, da Plataforma de Soluções do Banco do Brasil.\n\nVi que você já tem o bom hábito de fazer *aportes extras* na sua *previdência*. Parabéns pela disciplina! 👏\n\nQue tal manter o ritmo com mais um reforço? Não precisa ser um valor alto: aportes regulares, mesmo pequenos, dão mais tempo para o seu dinheiro trabalhar a favor do seu futuro. 📈\n\nQuer que eu já prepare o seu próximo aporte? É só responder com o *valor*. Eu deixo tudo encaminhado e você só confirma pelo *App BB*, com mais segurança. 😉\n\nQualquer dúvida, é só responder esta mensagem. Por segurança, nunca pedimos senhas ou códigos por mensagem.'},
   {id:'m7', titulo:'Lembrete Rende Fácil', texto:'{saudacao}, {primeiro_nome}! Passando para lembrar: para ativar o *BB Rende Fácil*, basta confirmar pelo *App BB* o *duplo SIM* do *domicílio fiscal* e, em seguida, o *duplo SIM* do *Rende Fácil*. ✅\n\nSe preferir não ativar agora, é só nos avisar. Por segurança, nunca pedimos senhas ou códigos por mensagem.'},
-  {id:'m15', titulo:'Tentei contato · Melhor horário', texto:'{saudacao}, {primeiro_nome}! Aqui é {funcionario}, da Plataforma de Soluções do Banco do Brasil.\n\nTentei falar com você agora há pouco, mas não consegui contato. 😊\n\nQual o melhor horário para eu entrar em contato com você? Se preferir, pode me responder por aqui mesmo.\n\nPor segurança, nunca pedimos senhas ou códigos por mensagem.'},
+  {id:'m15', titulo:'Tentativa de contato', texto:'{saudacao}, {primeiro_nome}! Aqui é {funcionario}, da Plataforma de Soluções do Banco do Brasil.\n\nTentei falar com você agora há pouco, mas não consegui contato. 😊\n\nQual o melhor horário para eu entrar em contato com você? Se preferir, pode me responder por aqui mesmo.\n\nPor segurança, nunca pedimos senhas ou códigos por mensagem.'},
   {id:'m1', titulo:'Apresentação', texto:'{saudacao}, {primeiro_nome}! Tudo bem? Sou {funcionario}, da sua agência do Banco do Brasil ({nome_agencia}). Estou à disposição para o que precisar.\n\nPor segurança, lembramos que o BB nunca pede senhas, códigos ou dados de cartão por mensagem.'},
   {id:'m2', titulo:'Retorno de solicitação', texto:'{saudacao}, {primeiro_nome}! Aqui é {funcionario}, da agência {agencia} – {nome_agencia} do Banco do Brasil. Estou retornando sobre a sua solicitação. Você tem um momento para conversarmos?'},
   {id:'m3', titulo:'Agendar atendimento', texto:'{saudacao}, {primeiro_nome}! Sou {funcionario}, do Banco do Brasil. Gostaria de agendar um atendimento com você. Qual o melhor dia e horário?'},
@@ -581,7 +601,8 @@ const SITUACAO = {retornar:'🔁 Retornar', pendente:'Pendente de envio', contat
 const ETAPA = {aberto:'Em aberto', negociando:'Em negociação', fechado:'Fechado', recusou:'Recusou'};
 const ETAPA_CURTA = {aberto:'Aberto', negociando:'Negociando', fechado:'✅ Fechou', recusou:'✖ Recusou'};
 const MOTIVOS = ['Sem interesse','Já possui','Sem saldo/condição','Prefere outra instituição','Outro'];
-const ICONE_PROD = {'Rende Fácil':'🪙', 'Previdência':'💰', 'Ourocap':'🎟️', 'Capitalização':'🎟️', 'Seguridade':'🛡️', 'Consórcio':'🏠', 'CDC':'<i class="ic13">13º</i>'};
+const SVGI = {"userPlus": "<svg class=\"svi\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2\"/><path d=\"M19 8v6M16 11h6\"/></svg>", "users": "<svg class=\"svi\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75M22 21v-2a4 4 0 0 0-3-3.85\"/></svg>", "chart": "<svg class=\"svi\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 3v18h18\"/><path d=\"M8 17v-5M13 17V8M18 17v-8\"/></svg>", "msg": "<svg class=\"svi\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg>", "gear": "<svg class=\"svi\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\"/></svg>", "camera": "<svg class=\"svi\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/></svg>", "photo": "<svg class=\"svi\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><path d=\"M21 15l-5-5L5 21\"/></svg>", "stack": "<svg class=\"svi\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2 2 7l10 5 10-5-10-5z\"/><path d=\"M2 17l10 5 10-5M2 12l10 5 10-5\"/></svg>", "keyboard": "<svg class=\"svi\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><path d=\"M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10\"/></svg>", "coins": "<svg class=\"svi\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"6\" rx=\"8\" ry=\"3\"/><path d=\"M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6\"/><path d=\"M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6\"/></svg>", "trend": "<svg class=\"svi\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M23 6l-9.5 9.5-5-5L1 18\"/><path d=\"M17 6h6v6\"/></svg>", "ticket": "<svg class=\"svi\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z\"/><path d=\"M14 5v2M14 11v2M14 17v2\"/></svg>", "phone": "<svg class=\"svi\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z\"/></svg>", "chat": "<svg class=\"svi\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z\"/></svg>", "shield": "<svg class=\"svi\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/></svg>", "home": "<svg class=\"svi\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><path d=\"M9 22V12h6v10\"/></svg>", "box": "<svg class=\"svi\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\"/><path d=\"M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12\"/></svg>"};
+const ICONE_PROD = {'Rende Fácil':SVGI.coins, 'Previdência':SVGI.trend, 'Ourocap':SVGI.ticket, 'Capitalização':SVGI.ticket, 'Seguridade':SVGI.shield, 'Consórcio':SVGI.home, 'CDC':'<i class="ic13">13º</i>', 'Tentativa de contato':SVGI.phone, 'Geral':SVGI.chat};
 const INFO_MODELOS = {
   m13:{prod:'CDC', curto:'13º · Falta só confirmar', desc:'Antecipação já disponível · confirmar no App BB'},
   m14:{prod:'CDC', curto:'13º · Disponível', desc:'Apresenta a antecipação · cliente responde para contratar'},
@@ -592,11 +613,11 @@ const INFO_MODELOS = {
   m11:{prod:'Previdência', curto:'Fim de ano', desc:'Já faz aportes · IR até 31/12'},
   m12:{prod:'Previdência', curto:'Ao longo do ano', desc:'Já faz aportes · qualquer época'},
   m9:{prod:'Ourocap', curto:'Renovação', desc:'Perto do fim do prazo'},
-  m15:{prod:'Geral', curto:'Tentei contato · Melhor horário', desc:'Avisa da tentativa e pergunta o melhor horário'}, m1:{prod:'Geral', curto:'Apresentação', desc:''}, m2:{prod:'Geral', curto:'Retorno de solicitação', desc:''}, m3:{prod:'Geral', curto:'Agendar atendimento', desc:''},
+  m15:{prod:'Tentativa de contato', curto:'Tentativa de contato', desc:'Avisa da tentativa e pergunta o melhor horário'}, m1:{prod:'Geral', curto:'Apresentação', desc:''}, m2:{prod:'Geral', curto:'Retorno de solicitação', desc:''}, m3:{prod:'Geral', curto:'Agendar atendimento', desc:''},
   m4:{prod:'Geral', curto:'Atualização cadastral', desc:''}, m5:{prod:'Geral', curto:'Alerta de segurança', desc:''}
 };
-const ORDEM_BLOCOS = ['Rende Fácil','CDC','Previdência','Ourocap','Geral'];
-function infoModelos(){ DB.modelos.forEach(m => { if(m.texto && m.texto.includes('{cargo}')) m.texto = m.texto.replace(/,? ?\{cargo\}/g, ''); if(m.texto && m.texto.includes('Plataforma de Suporte Operacional')) m.texto = m.texto.split('Plataforma de Suporte Operacional').join('Plataforma de Soluções'); if(m.curto === 'Com domicílio fiscal') m.curto = 'Domicílio fiscal pendente'; const i = INFO_MODELOS[m.id]; if(!m.prod) m.prod = i ? i.prod : 'Geral'; if(m.curto === undefined) m.curto = i ? i.curto : m.titulo; if(m.desc === undefined) m.desc = i ? i.desc : ''; }); }
+const ORDEM_BLOCOS = ['Rende Fácil','CDC','Previdência','Ourocap','Tentativa de contato','Geral'];
+function infoModelos(){ DB.modelos.forEach(m => { if(m.id === 'm15' && m.prod === 'Geral'){ m.prod = 'Tentativa de contato'; if(m.curto === 'Tentei contato · Melhor horário') m.curto = 'Tentativa de contato'; if(m.titulo === 'Tentei contato · Melhor horário') m.titulo = 'Tentativa de contato'; } if(m.texto && m.texto.includes('{cargo}')) m.texto = m.texto.replace(/,? ?\{cargo\}/g, ''); if(m.texto && m.texto.includes('Plataforma de Suporte Operacional')) m.texto = m.texto.split('Plataforma de Suporte Operacional').join('Plataforma de Soluções'); if(m.curto === 'Com domicílio fiscal') m.curto = 'Domicílio fiscal pendente'; const i = INFO_MODELOS[m.id]; if(!m.prod) m.prod = i ? i.prod : 'Geral'; if(m.curto === undefined) m.curto = i ? i.curto : m.titulo; if(m.desc === undefined) m.desc = i ? i.desc : ''; }); }
 const CONFIG_PADRAO = {funcionario:'', cargo:'', sop:'', divMci:true, whats:'business', emailLeva:'', emailProprio:'', retencao:30, lockMin:5, prodPadrao:'Rende Fácil', retornoDias:3, maxEnvios:1, grupos:GRUPOS_PADRAO};
 function dbVazio(){ return {clientes:[], eventos:[], modelos:JSON.parse(JSON.stringify(MODELOS_PADRAO)).map(m => ({...m, ...(INFO_MODELOS[m.id] || {prod:'Geral', curto:m.titulo, desc:''})})), config:{...CONFIG_PADRAO, ordemModelosV2:true, v17:true, evSeed:true, m6Topo:true, modelosVistos:MODELOS_PADRAO.map(m => m.id)}}; }
 async function salvarDB(){ if(!KEY) return; if(!ls.set(K_DATA, await cifrar(KEY, DB))) toast('Não foi possível salvar neste navegador.'); }
@@ -766,7 +787,7 @@ $('#btnPfOk').onclick = async () => {
   if(!n){ $('#pfMsg').textContent = 'Informe seu nome.'; $('#pfNome').focus(); return; }
   if(!emailOk(e)){ $('#pfMsg').textContent = 'Informe um e-mail válido.'; $('#pfEmail').focus(); return; }
   Object.assign(DB.config, {funcionario:n, emailProprio:e, sop:$('#pfSop').value.trim()});
-  await salvarDB(); carregarConfig(); renderModelos(); mostrar('#ovPerfil', false);
+  await salvarDB(); carregarConfig(); renderModelos(); renderHomeNovo(); mostrar('#ovPerfil', false);
   if(perfilDepois) perfilDepois();
 };
 function posEntrada(novo){
@@ -952,6 +973,7 @@ function aba(t){
   if(t === 'painel') renderPainel();
   if(t === 'modelos'){ mostrar('#edModelo', false); blocosAbertos.clear(); renderModelos(); }
   if(t === 'clientes') renderLista();
+  if(t === 'novo' && $('#novoHome') && !$('#novoHome').classList.contains('hidden')) renderHomeNovo();
   scrollTo(0, 0);
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => { aba(b.dataset.t); if(b.dataset.t === 'clientes') fecharDet(); });
@@ -966,7 +988,7 @@ function carregarArquivo(f){
   const url = URL.createObjectURL(f), im = new Image();
   im.onload = () => {
     const k = Math.min(1, MAXL / Math.max(im.naturalWidth, im.naturalHeight));
-    original = canvasDe(im, Math.round(im.naturalWidth * k), Math.round(im.naturalHeight * k));
+    original = canvasDe(im, Math.round(im.naturalWidth * k), Math.round(im.naturalHeight * k)); modoNovo('foto');
     src = canvasDe(original, original.width, original.height);
     URL.revokeObjectURL(url);
     sel = null; desenhar();
@@ -1032,7 +1054,7 @@ $('#btnCortar').onclick = () => {
   src = c; sel = null; desenhar(); toast('Imagem cortada.');
 };
 $('#btnOriginal').onclick = () => { if(original){ src = canvasDe(original, original.width, original.height); sel = null; desenhar(); } };
-$('#btnDescartar').onclick = () => { descartarImagem(); toast('Imagem descartada.'); };
+$('#btnDescartar').onclick = () => { limparNovo(); toast('Imagem descartada.'); };
 
 $('#btnOcr').onclick = async () => {
   if(!src) return;
@@ -1236,7 +1258,30 @@ function preencher(r){
   $('#txtOcr').value = ''; // não mantém o texto bruto (pode conter CPF e outros dados)
 }
 $('#btnParse').onclick = () => { if(!$('#txtOcr').value.trim()){ toast('Cole o texto primeiro.'); return; } preencher(parseTexto($('#txtOcr').value)); toast('Texto analisado e descartado.'); };
-function limparNovo(){ ['#fNome','#fAg','#fConta','#fNomeAg','#fMci','#fTel','#txtOcr'].forEach(s => $(s).value = ''); $('#parseAvisos').innerHTML = ''; $('#ocrStatus').textContent = ''; descartarImagem(); if(DB) chipsGrupos($('#fGrupos'), DB.config.grupos.includes(DB.config.prodPadrao) ? [DB.config.prodPadrao] : []); }
+/* tela inicial do cadastro: home ↔ foto ↔ digitar */
+function modoNovo(m){
+  mostrar('#novoHome', m === 'home'); mostrar('#cardFoto', m === 'foto'); mostrar('#cardForm', m !== 'home');
+  $('#formTit').textContent = m === 'digitar' ? 'Cadastrar sem foto' : '2. Confira os dados';
+  if(m === 'home') renderHomeNovo(); else scrollTo(0, 0);
+}
+function tempoAtras(d){ const m = Math.round((Date.now() - new Date(d)) / 60000);
+  return m < 1 ? 'agora' : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.round(m / 60)} h` : new Date(d).toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'}); }
+function renderHomeNovo(){
+  if(!DB) return;
+  const h = new Date().getHours();
+  $('#nhOla').textContent = (h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite') + ',';
+  $('#nhNome').textContent = (DB.config.funcionario || '').split(' ')[0] || 'Olá';
+  const ult = [...DB.clientes].sort((a, b) => new Date(b.criadoEm || 0) - new Date(a.criadoEm || 0)).slice(0, 3);
+  const sit = c => ({fechou:'fechou', recusou:'recusou', pendente:'pendente'})[marca(c)] || 'enviado';
+  const ini = n => tituloCase(n).split(' ').filter(Boolean).map(p => p[0]).slice(0, 2).join('').toUpperCase();
+  $('#nhUlt').innerHTML = `<div class="nhCt"><h2>Últimos cadastrados</h2>${DB.clientes.length ? '<button id="nhTodos">ver todos</button>' : ''}</div>` +
+    (ult.length ? ult.map(c => `<div class="nhR" data-id="${esc(c.id)}"><span class="nhAv">${esc(ini(c.nome))}</span><span class="tx"><b>${esc(tituloCase(c.nome))}</b><span>${esc((c.grupos || [])[0] || 'Sem produto')} · ${sit(c)}</span></span><em>${tempoAtras(c.criadoEm)}</em></div>`).join('')
+      : '<p class="note" style="margin:4px 0 2px">Nenhum cliente ainda. Toque em “Cadastrar cliente” para começar.</p>');
+  $('#nhUlt').querySelectorAll('.nhR').forEach(r => r.onclick = () => { aba('clientes'); abrirDet(r.dataset.id); });
+  if($('#nhTodos')) $('#nhTodos').onclick = () => { aba('clientes'); fecharDet(); };
+}
+$('#btnDigitar').onclick = () => { limparNovo(); modoNovo('digitar'); setTimeout(() => $('#fNome').focus(), 150); };
+function limparNovo(){ ['#fNome','#fAg','#fConta','#fNomeAg','#fMci','#fTel','#txtOcr'].forEach(s => $(s).value = ''); $('#parseAvisos').innerHTML = ''; $('#ocrStatus').textContent = ''; descartarImagem(); if(DB) chipsGrupos($('#fGrupos'), DB.config.grupos.includes(DB.config.prodPadrao) ? [DB.config.prodPadrao] : []); modoNovo('home'); }
 $('#btnLimparNovo').onclick = limparNovo;
 
 /* =================== clientes =================== */
@@ -1601,7 +1646,7 @@ function abrirDet(id){
     : stD === 'pendente' ? ['⏳ Pendente de envio', '#fff4e5', '#8a4b0c'] : ['📤 Enviado em ' + fmtData(atual.ultimoContato), '#EEF2F7', '#334155'];
   $('#detDados').innerHTML = `<div class="nmLinha" id="nmLinha"><h2 style="margin:0">${esc(tituloCase(atual.nome))}</h2><button class="nmEd" id="btnNomeEd" aria-label="Editar nome">✏️</button></div>
     <div class="detLinha">Ag. <b>${esc(atual.agencia || '-')}</b>${atual.nomeAgencia ? ' ' + esc(atual.nomeAgencia) : ''} · Conta <b>${esc(atual.conta || '-')}</b><br>MCI <b>${esc(atual.mci || '-')}</b> · <b>${esc(fmtTel(atual.telefone))}</b>${numeroWhats(atual.telefone) ? '' : ' <span style="color:#a12a14">⚠️ celular inválido</span>'}${atual.obs ? '<br>Obs.: ' + esc(atual.obs) : ''}</div>
-    <div class="tagsLinha"><span class="stTag" style="background:${tag[1]};color:${tag[2]}">${tag[0]}</span>${(atual.grupos || []).map(g => `<span class="stTag prodTag">${ICONE_PROD[g] || '📦'} ${esc(g)}</span>`).join('') || '<span class="stTag prodTag" style="opacity:.7">Sem produto marcado</span>'}</div>`;
+    <div class="tagsLinha"><span class="stTag" style="background:${tag[1]};color:${tag[2]}">${tag[0]}</span>${(atual.grupos || []).map(g => `<span class="stTag prodTag">${ICONE_PROD[g] || SVGI.box} ${esc(g)}</span>`).join('') || '<span class="stTag prodTag" style="opacity:.7">Sem produto marcado</span>'}</div>`;
   mostrar('#detEdit', false); mostrar('#btnEditar', true);
   $('#btnNomeEd').onclick = () => {
     $('#nmLinha').innerHTML = `<input id="nmIn" autocomplete="off" style="flex:1;min-width:0;font-size:18px;font-weight:700"><button class="nmEd ok" id="nmOk" aria-label="Salvar">✓</button><button class="nmEd" id="nmX" aria-label="Cancelar">✕</button>`;
@@ -1880,9 +1925,9 @@ const rich = t => esc(t).replace(/\*([^*\n]+)\*/g, '<b>$1</b>');
 let modeloEd = null; const blocosAbertos = new Set();
 function blocos(){ const ps = [...new Set([...ORDEM_BLOCOS, ...DB.modelos.map(m => m.prod || 'Geral')])]; return ps.map(p => [p, DB.modelos.filter(m => (m.prod || 'Geral') === p)]).filter(x => x[1].length); }
 function renderModelos(){
-  const ic = {'CDC':'<i class="ic13">13º</i>', 'Rende Fácil':'🪙', 'Previdência':'💰', 'Ourocap':'🎟️', 'Geral':'💬'};
+  const ic = ICONE_PROD;
   $('#listaModelos').innerHTML = blocos().map(([p, ms]) => `<div class="blk ${blocosAbertos.has(p) ? 'open' : ''}" data-p="${esc(p)}">
-    <button class="blkh"><span>${ic[p] || '📌'} ${esc(p)}</span><span class="cnt">${ms.length}</span></button>
+    <button class="blkh"><span class="blkT"><span class="blkI">${ic[p] || SVGI.box}</span>${esc(p)}</span><span class="cnt">${ms.length}</span></button>
     <div class="blkb">${ms.map(m => `<div class="msg" data-id="${esc(m.id)}"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14.5px">${esc(m.curto || m.titulo)}</b>${m.id === 'm6' ? '<span class="note" style="color:#1d6b3f;font-weight:700">padrão</span>' : ''}</div>
       ${m.desc ? `<div class="note" style="margin-top:2px">${esc(m.desc)}</div>` : ''}
       <div class="bolha">${rich(preencherModelo(m.texto, EXEMPLO))}</div>
