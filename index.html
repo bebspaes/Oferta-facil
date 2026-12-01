@@ -82,6 +82,12 @@ textarea{min-height:110px;resize:vertical}
 .tagsLinha{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tagsLinha .stTag{margin-top:0}.prodTag{background:var(--pri);color:#fff}
 .clic{cursor:pointer;-webkit-tap-highlight-color:rgba(15,23,42,.08)}.fbar.clic:active,.prodl.clic:active,.kpi.clic:active{opacity:.6}
 .ic13{display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:10.5px;line-height:1;min-width:22px;height:18px;padding:0 3px;border-radius:5px;background:#E0A400;color:#0F172A;vertical-align:1px;box-sizing:border-box}
+.nmLinha{display:flex;align-items:center;gap:8px}.nmEd{border:0;background:#EEF2F7;border-radius:10px;width:36px;height:36px;flex:none;font-size:16px}.nmEd.ok{background:var(--acc);font-weight:800}
+.lrow.sel{outline:2.5px solid var(--pri);background:#F8FAFC}.ck{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:2px solid #94A3B8;margin-right:8px;font-style:normal;font-size:12px;font-weight:800;vertical-align:-3px}.lrow.sel .ck{background:var(--pri);border-color:var(--pri);color:#fff}
+body.selecionando #buscaBar{display:none}
+#selBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(620px,calc(100% - 20px));box-sizing:border-box;background:var(--pri);color:#fff;border-radius:18px;padding:8px;display:flex;align-items:center;gap:6px;z-index:7;box-shadow:0 -2px 18px rgba(15,23,42,.25)}
+#selBar span{flex:1;font-weight:700;font-size:14px;padding-left:6px}#selBar button{border:0;border-radius:12px;padding:10px 10px;font-weight:700;font-size:13.5px;background:#fff;color:var(--pri)}#selBar .dz{background:#fdecea;color:#8c2a17}#selBar #btnSelX{background:rgba(255,255,255,.15);color:#fff;width:40px}
+#selBar.hidden{display:none}
 .pinMsg{min-height:20px;margin:14px 0 0;color:#FCA5A5;font-size:14px;font-weight:600}
 .pinEsq{margin-top:22px;background:none;border:0;color:#94A3B8;font-size:13.5px;text-decoration:underline}
 .fileHid{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
@@ -336,6 +342,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}.tb th,.tb td{text-a
   <div id="listaView">
     <div class="card plain">
       <button class="btn yel" id="btnRodada" style="margin:0 0 10px">▶️ Iniciar rodada de envios</button>
+      <div id="selBar" class="hidden"><span id="selInfo"></span><button id="btnSelNome">✏️ Editar nome</button><button id="btnSelExc" class="dz">🗑️ Excluir</button><button id="btnSelX" aria-label="Cancelar seleção">✕</button></div>
       <div id="buscaBar">
       <div id="filtroAtivo" class="hidden"></div>
       <div id="filtroBox" class="hidden">
@@ -857,6 +864,7 @@ function pushNav(st, trocar){
 }
 addEventListener('popstate', e => {
   if(!DB || !KEY) return;
+  if(selecao && !(e.state && e.state.sel)){ sairSelecao(true); return; }
   navAplicando = true;
   const st = e.state || {t:'novo'};
   if(st.det && DB.clientes.some(c => c.id === st.det)){ aba('clientes'); abrirDet(st.det); }
@@ -924,6 +932,7 @@ let abaAtual = 'novo';
   app.addEventListener('touchcancel', soltar, {passive:true});
 })();
 function aba(t){
+  if(selecao && t !== 'clientes'){ selecao = null; document.body.classList.remove('selecionando'); }
   abaAtual = t;
   pushNav({t});
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
@@ -1381,6 +1390,23 @@ function marca(c){
   return c.ultimoContato ? 'enviado' : 'pendente';
 }
 const NOME_FILTRO = {ofertados:'Ofertados', responderam:'Responderam', pendente:'Pendentes', enviado:'Enviados', retornar:'Para retornar', fechou:'Fecharam', recusou:'Recusaram'};
+/* seleção por toque longo: excluir vários ou editar o nome */
+let selecao = null, lpDisparou = false;
+function entrarSelecao(id){
+  if(selecao){ selecao.add(id); renderLista(); return; }
+  selecao = new Set([id]); history.pushState({...(history.state || {t:'clientes'}), sel:1}, '');
+  document.body.classList.add('selecionando'); renderLista();
+}
+function sairSelecao(viaVoltar){
+  if(!selecao) return;
+  if(!viaVoltar && history.state && history.state.sel){ history.back(); return; } // o popstate termina a saída
+  selecao = null; document.body.classList.remove('selecionando'); renderLista();
+}
+function atualizarBarraSel(){
+  mostrar('#selBar', !!selecao); if(!selecao) return;
+  $('#selInfo').textContent = `${selecao.size} selecionado(s)`;
+  mostrar('#btnSelNome', selecao.size === 1);
+}
 function renderLista(){
   if(!DB) return;
   if(aplicarRegras()) salvarDB();
@@ -1407,17 +1433,39 @@ function renderLista(){
     if(m === 'enviado') return `<span class="ldata">${new Date(c.ultimoContato).toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'})}</span>`;
     return '<span class="lpend" aria-label="Pendente"></span>'; };
   const prod = c => { const g = c.grupos || []; return g.length ? esc(g[0]) + (g.length > 1 ? ' +' + (g.length - 1) : '') : '—'; };
-  const linha = c => `<div class="lrow" data-id="${esc(c.id)}"><div class="lhead"><span class="lnome">${esc(tituloCase(c.nome))}</span><span class="lprod">${prod(c)}</span><span class="lst">${icone(c)}</span></div>
+  const linha = c => `<div class="lrow${selecao && selecao.has(c.id) ? ' sel' : ''}" data-id="${esc(c.id)}"><div class="lhead"><span class="lnome">${selecao ? `<i class="ck">${selecao.has(c.id) ? '✓' : ''}</i>` : ''}${esc(tituloCase(c.nome))}</span><span class="lprod">${prod(c)}</span><span class="lst">${icone(c)}</span></div>
     <div class="ldet">Ag. ${esc(c.agencia || '-')} · Cc. ${esc(c.conta || '-')} · MCI ${esc(c.mci || '-')}<br>Celular ${esc(fmtTel(c.telefone))}${(c.grupos || []).length > 1 ? '<br>Produtos: ' + c.grupos.map(g => esc(g) + (etapa(c, g) === 'fechado' ? ' ✓' : etapa(c, g) === 'recusou' ? ' ✕' : '')).join(', ') : ''}
       <div class="qa">${marca(c) === 'pendente' ? '<button data-q="abrir" style="flex:1">💬 Abrir e enviar mensagem</button>' : '<button data-q="fechou" class="f">✓ Fechou</button><button data-q="recusou" class="r">✕ Recusou</button><button data-q="abrir">💬 Abrir</button>'}</div></div></div>`;
+  atualizarBarraSel();
   $('#lista').innerHTML = arr.length ? arr.map(linha).join('') : `<p class="note">${DB.clientes.length ? 'Nada encontrado.' : 'Nenhum cliente salvo. Use a aba “Cadastrar”.'}</p>`;
   document.querySelectorAll('#lista .lrow').forEach(el => {
     const c = DB.clientes.find(x => x.id === el.dataset.id);
-    el.onclick = () => el.classList.toggle('open');
+    el.onclick = () => {
+      if(lpDisparou){ lpDisparou = false; return; }
+      if(selecao){ selecao.has(c.id) ? selecao.delete(c.id) : selecao.add(c.id); if(!selecao.size) sairSelecao(); else renderLista(); return; }
+      el.classList.toggle('open');
+    };
+    let lpT = null, lx = 0, ly = 0;
+    el.addEventListener('touchstart', e => { lx = e.touches[0].clientX; ly = e.touches[0].clientY; lpDisparou = false; clearTimeout(lpT);
+      lpT = setTimeout(() => { lpDisparou = true; if(navigator.vibrate) navigator.vibrate(30); entrarSelecao(c.id); }, 500); }, {passive:true});
+    el.addEventListener('touchmove', e => { if(Math.abs(e.touches[0].clientX - lx) > 10 || Math.abs(e.touches[0].clientY - ly) > 10) clearTimeout(lpT); }, {passive:true});
+    el.addEventListener('touchend', () => clearTimeout(lpT), {passive:true});
+    el.addEventListener('contextmenu', e => { e.preventDefault(); if(!selecao){ clearTimeout(lpT); lpDisparou = !!e.sourceCapabilities?.firesTouchEvents; entrarSelecao(c.id); } });
     el.querySelectorAll('[data-q]').forEach(b => b.onclick = async ev => { ev.stopPropagation(); if(b.dataset.q === 'abrir') abrirDet(c.id); else await respostaRapida(c, b.dataset.q); });
   });
 }
 $('#btnFiltro').onclick = () => $('#filtroBox').classList.toggle('hidden');
+$('#btnSelX').onclick = () => sairSelecao();
+$('#btnSelNome').onclick = async () => {
+  const c = DB.clientes.find(x => selecao.has(x.id)); if(!c) return;
+  const v = prompt('Nome do cliente:', tituloCase(c.nome)); if(v === null) return;
+  if(!v.trim()){ toast('Informe o nome.'); return; }
+  c.nome = v.trim(); toque(c); await salvarDB(); toast('Nome atualizado.'); sairSelecao();
+};
+$('#btnSelExc').onclick = async () => {
+  const n = selecao.size; if(!confirm(`Excluir ${n} cliente(s) deste app? Não dá para desfazer.`)) return;
+  DB.clientes = DB.clientes.filter(c => !selecao.has(c.id)); await salvarDB(); toast(`${n} cliente(s) excluído(s).`); sairSelecao();
+};
 function abrirFiltrado(f, g, per){
   $('#fltStatus').value = f || ''; $('#fltGrupo').value = ''; filtroPeriodo = per || 0; $('#busca').value = '';
   abrindoFiltro = true; aba('clientes'); abrindoFiltro = false; history.replaceState({t:'clientes', flt:1, deDados:1}, '');   // voltar leva direto para Dados
@@ -1523,10 +1571,18 @@ function abrirDet(id){
   const stD = situacao(atual), mk = marca(atual);
   const tag = mk === 'fechou' ? ['✅ Fechou', '#e7f5ee', '#0f5a3c'] : mk === 'recusou' ? ['✖ Recusou', '#fdecea', '#8c2a17'] : stD === 'retornar' ? ['🔁 Retornar', '#fff4e5', '#8a4b0c']
     : stD === 'pendente' ? ['⏳ Pendente de envio', '#fff4e5', '#8a4b0c'] : ['📤 Enviado em ' + fmtData(atual.ultimoContato), '#EEF2F7', '#334155'];
-  $('#detDados').innerHTML = `<h2 style="margin:0">${esc(tituloCase(atual.nome))}</h2>
+  $('#detDados').innerHTML = `<div class="nmLinha" id="nmLinha"><h2 style="margin:0">${esc(tituloCase(atual.nome))}</h2><button class="nmEd" id="btnNomeEd" aria-label="Editar nome">✏️</button></div>
     <div class="detLinha">Ag. <b>${esc(atual.agencia || '-')}</b>${atual.nomeAgencia ? ' ' + esc(atual.nomeAgencia) : ''} · Conta <b>${esc(atual.conta || '-')}</b><br>MCI <b>${esc(atual.mci || '-')}</b> · <b>${esc(fmtTel(atual.telefone))}</b>${numeroWhats(atual.telefone) ? '' : ' <span style="color:#a12a14">⚠️ celular inválido</span>'}${atual.obs ? '<br>Obs.: ' + esc(atual.obs) : ''}</div>
     <div class="tagsLinha"><span class="stTag" style="background:${tag[1]};color:${tag[2]}">${tag[0]}</span>${(atual.grupos || []).map(g => `<span class="stTag prodTag">${ICONE_PROD[g] || '📦'} ${esc(g)}</span>`).join('') || '<span class="stTag prodTag" style="opacity:.7">Sem produto marcado</span>'}</div>`;
   mostrar('#detEdit', false); mostrar('#btnEditar', true);
+  $('#btnNomeEd').onclick = () => {
+    $('#nmLinha').innerHTML = `<input id="nmIn" autocomplete="off" style="flex:1;min-width:0;font-size:18px;font-weight:700"><button class="nmEd ok" id="nmOk" aria-label="Salvar">✓</button><button class="nmEd" id="nmX" aria-label="Cancelar">✕</button>`;
+    $('#nmIn').value = tituloCase(atual.nome); $('#nmIn').focus(); $('#nmIn').select();
+    const salvar = async () => { const v = $('#nmIn').value.trim(); if(!v){ toast('Informe o nome.'); return; }
+      atual.nome = v; toque(atual); await salvarDB(); abrirDetSemRolar(); toast('Nome atualizado.'); };
+    $('#nmOk').onclick = salvar; $('#nmX').onclick = () => abrirDetSemRolar();
+    $('#nmIn').onkeydown = e => { if(e.key === 'Enter') salvar(); if(e.key === 'Escape') abrirDetSemRolar(); };
+  };
   $('#selModelo').innerHTML = blocos().map(([p, ms]) => `<optgroup label="${esc(p)}">${ms.map(m => `<option value="${esc(m.id)}">${esc(m.curto || m.titulo)}</option>`).join('')}</optgroup>`).join('');
   const st = situacao(atual), temRF = (atual.grupos || []).includes('Rende Fácil') || !(atual.grupos || []).length;
   const gs = atual.grupos || [];
